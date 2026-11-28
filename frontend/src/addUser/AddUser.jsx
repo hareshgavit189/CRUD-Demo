@@ -19,7 +19,10 @@ const AddUser = () => {
         const {name, value} = e.target;
         //console.log(name, value);
 
-        setUser({...user, [name]: value});
+        setUser((prevUser) => ({
+            ...prevUser,
+            [name]: value
+        }));
     }
 
     const handleSubmit = async(e) =>{
