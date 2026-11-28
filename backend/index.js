@@ -5,10 +5,15 @@ import dotenv from 'dotenv';
 import route from './routes/userRoute.js';
 import cors from 'cors';
 
+import dns from "node:dns";
+
 const app = express();
 app.use(bodyParser.json());
 app.use(cors());
 dotenv.config();
+
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 mongoose
     .connect(process.env.MONGO_URL)
