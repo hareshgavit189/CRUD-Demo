@@ -19,7 +19,7 @@ mongoose
     .connect(process.env.MONGO_URL)
     .then(() => {
         console.log("DB connected successfully.");
-        app.listen(process.env.PORT || 8000, ()=>{
+        app.listen(process.env.PORT, ()=>{
             console.log(`Server is running on http://localhost:${process.env.PORT}`)
         });
         
